@@ -60,6 +60,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -132,7 +136,8 @@ private fun CameraContent(app: MomentoApp, openedAt: () -> Long, onOpenMoments: 
         val observer = androidx.lifecycle.Observer<PreviewView.StreamState> { state ->
             if (state == PreviewView.StreamState.STREAMING && !logged) {
                 logged = true
-                repo.events.log("viewfinder_ready", durationMs = SystemClock.elapsedRealtime() - openedAt())
+                // En modo PERFORMANCE, STREAMING puede llegar antes de la primera imagen visible: es una aproximación.
+                repo.events.log("viewfinder_streaming", durationMs = SystemClock.elapsedRealtime() - openedAt())
             }
         }
         previewView.previewStreamState.observe(lifecycleOwner, observer)
@@ -175,7 +180,7 @@ private fun CameraContent(app: MomentoApp, openedAt: () -> Long, onOpenMoments: 
                         try {
                             val m = repo.commitCapture(target, duration.millis)
                             repo.events.log("capture", duration.name, SystemClock.elapsedRealtime() - started)
-                            toast = "Se borra ${expiryPhrase(m.expiresAt)}"
+                            toast = "Vence ${expiryPhrase(m.expiresAt)}"
                         } catch (e: Exception) {
                             target.delete()
                             repo.events.log("capture_failed", e.javaClass.simpleName)
@@ -263,7 +268,7 @@ private fun CameraContent(app: MomentoApp, openedAt: () -> Long, onOpenMoments: 
                     if (latest != null) {
                         AsyncImage(
                             model = repo.fileOf(latest),
-                            contentDescription = "Ver fotos temporales",
+                            contentDescription = "Fotos temporales",
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -295,7 +300,8 @@ private fun Shutter(enabled: Boolean, onClick: () -> Unit) {
         label = "shutter",
     )
     Box(
-        Modifier.size(78.dp).border(4.dp, Color.White, CircleShape).padding(8.dp),
+        Modifier.size(78.dp).border(4.dp, Color.White, CircleShape).padding(8.dp)
+            .semantics { contentDescription = "Tomar foto"; role = Role.Button },
         contentAlignment = Alignment.Center,
     ) {
         Box(

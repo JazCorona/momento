@@ -53,7 +53,7 @@ fun MomentsScreen(app: MomentoApp, onOpen: (Long) -> Unit, onCamera: () -> Unit)
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Momentos", color = MomentoColors.Text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+            Text("Fotos temporales", color = MomentoColors.Text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.weight(1f))
             // Solo para la prueba de 7 días: exporta los eventos locales como CSV.
             Text(
@@ -135,7 +135,7 @@ private fun EmptyState(modifier: Modifier) {
         Text("No hay fotos temporales", color = MomentoColors.Text, fontSize = 16.sp)
         Spacer(Modifier.height(6.dp))
         Text(
-            "Lo que tomes con Momento aparece aquí hasta que expire.",
+            "Aquí verás tus fotos hasta que venza su plazo.",
             color = MomentoColors.TextMuted,
             fontSize = 14.sp,
         )

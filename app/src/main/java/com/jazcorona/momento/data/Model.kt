@@ -40,6 +40,9 @@ interface MomentDao {
     @Query("SELECT * FROM moments WHERE expiresAt <= :now")
     suspend fun expired(now: Long): List<Moment>
 
+    @Query("SELECT * FROM moments")
+    suspend fun all(): List<Moment>
+
     @Query("SELECT fileName FROM moments")
     suspend fun allFileNames(): List<String>
 

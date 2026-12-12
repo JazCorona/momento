@@ -8,3 +8,8 @@
 | 2026-12-12 | Triage de fotos de la galería: no se construye aún | Requiere permiso amplio de fotos sujeto a revisión de Google Play; primero se valida a mano 7 días. |
 | 2026-12-12 | Métrica principal: fotos temporales tomadas con Momento / fotos que Jaz habría querido borrar (meta ≥ 60 %) | Acordado con ChatGPT. Apertura → visor: mediana ≤ 1 s, p95 ≤ 2 s. |
 | 2026-12-12 | Dispositivo de referencia: Samsung S23 Ultra | Es el teléfono de Jaz. |
+| 2026-12-12 | "Guardar en galería" crea una copia permanente y la temporal sigue en Momento | Decisión de ChatGPT (líder de producto). |
+| 2026-12-12 | Extender suma tiempo al vencimiento actual | Decisión de ChatGPT. |
+| 2026-12-12 | Compartir no toma el lock del repositorio: si la foto vence mientras otra app lee el URI, esa lectura puede fallar | Aceptado provisionalmente para el MVP. |
+| 2026-12-12 | La métrica de arranque usa STREAMING de PreviewView como aproximación | En modo PERFORMANCE puede adelantarse a la primera imagen visible; se valida aparte. |
+| 2026-12-12 | Inter pendiente | Los paquetes accesibles desde el entorno solo traen woff2; se integra con los TTF del paquete de recursos de ChatGPT. |

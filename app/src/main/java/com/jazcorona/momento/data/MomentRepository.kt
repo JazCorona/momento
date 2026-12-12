@@ -64,10 +64,11 @@ class MomentRepository(
     }
 
     /**
-     * "Conservar": copia la foto a la galería (Pictures/Momento) y la saca de Momento.
+     * "Guardar en galería": crea una copia permanente en Pictures/Momento.
+     * La temporal sigue intacta en Momento (decisión de producto, 2026-12-12).
      * Devuelve false si ya había expirado, para no resucitar una foto vencida.
      */
-    suspend fun keep(id: Long): Boolean = withContext(Dispatchers.IO) {
+    suspend fun saveToGallery(id: Long): Boolean = withContext(Dispatchers.IO) {
         lock.withLock {
             val m = db.moments().get(id) ?: return@withLock false
             if (m.expiresAt <= System.currentTimeMillis()) return@withLock false
@@ -91,8 +92,6 @@ class MomentRepository(
                 resolver.delete(uri, null, null)
                 return@withLock false
             }
-            src.delete()
-            db.moments().delete(id)
             true
         }
     }
@@ -114,9 +113,17 @@ class MomentRepository(
                 db.moments().delete(m.id)
                 events.log("expired", m.fileName)
             }
+            // Filas cuyo archivo desapareció: se quitan para no mostrar fotos rotas.
+            for (m in db.moments().all()) {
+                if (!File(dir, m.fileName).exists()) {
+                    db.moments().delete(m.id)
+                    events.log("missing_file")
+                }
+            }
             val known = db.moments().allFileNames().toSet()
             dir.listFiles()?.forEach { f ->
-                val staleTmp = f.name.endsWith(".tmp") && now - f.lastModified() > 60_000
+                // 10 min de margen: una captura lenta nunca debe perder su .tmp mientras CameraX escribe.
+                val staleTmp = f.name.endsWith(".tmp") && now - f.lastModified() > 10 * 60_000
                 val orphan = !f.name.endsWith(".tmp") && f.name !in known
                 if (staleTmp || orphan) f.delete()
             }

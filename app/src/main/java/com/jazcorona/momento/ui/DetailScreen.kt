@@ -100,13 +100,13 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
             Spacer(Modifier.weight(1f))
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    "Quedan ${remainingShort(m.expiresAt, now)}",
+                    "Tiempo restante: ${remainingShort(m.expiresAt, now)}",
                     color = urgencyColor(m.expiresAt, now),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
-                    "Se borra ${expiryPhrase(m.expiresAt, now)}",
+                    "Vence ${expiryPhrase(m.expiresAt, now)}",
                     color = MomentoColors.TextMuted,
                     fontSize = 12.sp,
                 )
@@ -136,17 +136,17 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
                     repo.events.log("share")
                     context.startActivity(Intent.createChooser(send, null))
                 }
-                Action("Conservar") {
+                Action("Guardar en galería") {
                     scope.launch {
-                        if (repo.keep(m.id)) {
-                            repo.events.log("keep")
-                            onClose()
+                        message = if (repo.saveToGallery(m.id)) {
+                            repo.events.log("save_to_gallery")
+                            "Guardada en la galería. Aquí sigue venciendo como antes."
                         } else {
-                            message = "No se pudo guardar en la galería."
+                            "No se pudo guardar en la galería."
                         }
                     }
                 }
-                Action("Extender") { showExtend = true }
+                Action("Extender plazo") { showExtend = true }
                 Action("Eliminar", MomentoColors.Red) { confirmDelete = true }
             }
         }
@@ -155,9 +155,9 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
     if (showExtend) {
         ModalBottomSheet(onDismissRequest = { showExtend = false }, containerColor = MomentoColors.Surface) {
             Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 32.dp)) {
-                Text("Extender", color = MomentoColors.Text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                Text("¿Cuánto tiempo quieres añadir?", color = MomentoColors.Text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(4.dp))
-                Text("Se suma al tiempo que le queda.", color = MomentoColors.TextMuted, fontSize = 13.sp)
+                Text("Se suma al plazo actual.", color = MomentoColors.TextMuted, fontSize = 13.sp)
                 Spacer(Modifier.height(12.dp))
                 Duration.entries.forEach { d ->
                     val newExpiry = m.expiresAt + d.millis
@@ -188,7 +188,7 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("¿Eliminar ahora?") },
+            title = { Text("¿Eliminar esta foto de Momento?") },
             text = { Text("La foto se borra del teléfono y no se puede recuperar.") },
             confirmButton = {
                 TextButton(onClick = {
@@ -198,7 +198,7 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
                         confirmDelete = false
                         onClose()
                     }
-                }) { Text("Eliminar", color = MomentoColors.Red) }
+                }) { Text("Eliminar foto", color = MomentoColors.Red) }
             },
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancelar") } },
             containerColor = MomentoColors.Surface,
