@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,6 +38,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -123,8 +126,7 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
                 )
             }
             Row(
-                Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.6f)).padding(vertical = 14.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.6f)).padding(vertical = 10.dp, horizontal = 4.dp),
             ) {
                 Action("Compartir") {
                     val uri = repo.shareUri(m)
@@ -136,7 +138,7 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
                     repo.events.log("share")
                     context.startActivity(Intent.createChooser(send, null))
                 }
-                Action("Guardar en galería") {
+                Action("Guardar") {
                     scope.launch {
                         message = if (repo.saveToGallery(m.id)) {
                             repo.events.log("save_to_gallery")
@@ -146,7 +148,7 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
                         }
                     }
                 }
-                Action("Extender plazo") { showExtend = true }
+                Action("Extender") { showExtend = true }
                 Action("Eliminar", MomentoColors.Red) { confirmDelete = true }
             }
         }
@@ -206,13 +208,18 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
     }
 }
 
+/** Cuatro acciones de igual ancho y una sola línea: nunca se parten en vertical en pantallas angostas. */
 @Composable
-private fun Action(label: String, color: Color = MomentoColors.Text, onClick: () -> Unit) {
+private fun RowScope.Action(label: String, color: Color = MomentoColors.Text, onClick: () -> Unit) {
     Text(
         label,
         color = color,
         fontSize = 14.sp,
         fontWeight = FontWeight.Medium,
-        modifier = Modifier.clickable(onClick = onClick).padding(horizontal = 10.dp, vertical = 8.dp),
+        maxLines = 1,
+        softWrap = false,
+        overflow = TextOverflow.Ellipsis,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.weight(1f).clickable(onClick = onClick).padding(vertical = 12.dp),
     )
 }
