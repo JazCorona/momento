@@ -28,6 +28,7 @@ sealed interface Screen {
 class MainActivity : ComponentActivity() {
     companion object {
         const val EXTRA_SOURCE = "source"
+        const val EXTRA_DURATION = "duration"
     }
 
     /** Momento en que el usuario pidió abrir la cámara; se usa para medir apertura → visor listo. */
@@ -36,10 +37,14 @@ class MainActivity : ComponentActivity() {
 
     private var screen by mutableStateOf<Screen>(Screen.Camera)
 
+    /** Cambia cada vez que se pide abrir la cámara, para que la duración elegida desde el widget se aplique. */
+    private var launchId by mutableStateOf(0)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         openedAt = SystemClock.elapsedRealtime()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        applyRequestedDuration(intent)
         logOpen(intent, cold = savedInstanceState == null)
 
         val app = application as MomentoApp
@@ -60,6 +65,7 @@ class MainActivity : ComponentActivity() {
                         Screen.Camera -> CameraScreen(
                             app = app,
                             openedAt = { openedAt },
+                            launchId = launchId,
                             onOpenMoments = { screen = Screen.Moments },
                         )
                         Screen.Moments -> MomentsScreen(
@@ -82,7 +88,15 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         openedAt = SystemClock.elapsedRealtime()
         screen = Screen.Camera
+        applyRequestedDuration(intent)
+        launchId++
         logOpen(intent, cold = false)
+    }
+
+    private fun applyRequestedDuration(intent: Intent?) {
+        val name = intent?.getStringExtra(EXTRA_DURATION) ?: return
+        val d = com.jazcorona.momento.data.Duration.entries.firstOrNull { it.name == name } ?: return
+        (application as MomentoApp).prefs.defaultDuration = d
     }
 
     private fun logOpen(intent: Intent?, cold: Boolean) {

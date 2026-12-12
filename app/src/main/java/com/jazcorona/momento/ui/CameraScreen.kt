@@ -79,7 +79,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-fun CameraScreen(app: MomentoApp, openedAt: () -> Long, onOpenMoments: () -> Unit) {
+fun CameraScreen(app: MomentoApp, openedAt: () -> Long, launchId: Int, onOpenMoments: () -> Unit) {
     val context = LocalContext.current
     var granted by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
@@ -89,7 +89,7 @@ fun CameraScreen(app: MomentoApp, openedAt: () -> Long, onOpenMoments: () -> Uni
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (granted) {
-            CameraContent(app, openedAt, onOpenMoments)
+            CameraContent(app, openedAt, launchId, onOpenMoments)
         } else {
             Column(
                 Modifier.align(Alignment.Center).padding(32.dp),
@@ -106,14 +106,14 @@ fun CameraScreen(app: MomentoApp, openedAt: () -> Long, onOpenMoments: () -> Uni
 }
 
 @Composable
-private fun CameraContent(app: MomentoApp, openedAt: () -> Long, onOpenMoments: () -> Unit) {
+private fun CameraContent(app: MomentoApp, openedAt: () -> Long, launchId: Int, onOpenMoments: () -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     val repo = app.repository
 
-    var duration by remember { mutableStateOf(app.prefs.defaultDuration) }
+    var duration by remember(launchId) { mutableStateOf(app.prefs.defaultDuration) }
     var lensFacing by remember { mutableStateOf(CameraSelector.LENS_FACING_BACK) }
     var flash by remember { mutableStateOf(ImageCapture.FLASH_MODE_OFF) }
     var toast by remember { mutableStateOf<String?>(null) }

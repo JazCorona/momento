@@ -16,3 +16,4 @@
 | 2026-12-12 | Paleta verde pino + lima; se descarta el azul | Decisión de ChatGPT con Jaz. `TextMuted` provisional hasta recibir el valor "muted". |
 | 2026-12-12 | Detalle: ícono sobre etiqueta corta (Compartir · Guardar · Extender · Eliminar) | Las etiquetas largas se partían en el S23 Ultra; aprobado por ChatGPT. |
 | 2026-12-12 | Íconos de acción estilo Lucide como vectores locales | Sin dependencia de una librería de íconos. |
+| 2026-12-12 | Widget con RemoteViews (sin Glance) | Tres botones fijos no justifican una dependencia nueva. |
