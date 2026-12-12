@@ -1,11 +1,12 @@
 package com.jazcorona.momento.data
 
 import android.content.Context
+import com.jazcorona.momento.R
 
-enum class Duration(val label: String, val millis: Long) {
-    OneHour("1 h", 60L * 60 * 1000),
-    OneDay("24 h", 24L * 60 * 60 * 1000),
-    OneWeek("7 días", 7L * 24 * 60 * 60 * 1000),
+enum class Duration(val shortLabel: Int, val extendLabel: Int, val millis: Long) {
+    OneHour(R.string.momento_duration_short_1h, R.string.momento_extend_1h, 60L * 60 * 1000),
+    OneDay(R.string.momento_duration_short_24h, R.string.momento_extend_24h, 24L * 60 * 60 * 1000),
+    OneWeek(R.string.momento_duration_short_7d, R.string.momento_extend_7d, 7L * 24 * 60 * 60 * 1000),
 }
 
 class Prefs(context: Context) {

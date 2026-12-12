@@ -70,6 +70,10 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import coil.compose.AsyncImage
 import com.jazcorona.momento.MomentoApp
+import com.jazcorona.momento.R
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import com.jazcorona.momento.data.Duration
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -91,10 +95,10 @@ fun CameraScreen(app: MomentoApp, openedAt: () -> Long, onOpenMoments: () -> Uni
                 Modifier.align(Alignment.Center).padding(32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("Momento necesita la cámara para tomar fotos.", color = MomentoColors.Text, fontSize = 16.sp)
+                Text(stringResource(R.string.momento_permission_reason), color = MomentoColors.Text, fontSize = 16.sp)
                 Spacer(Modifier.height(12.dp))
                 TextButton(onClick = { launcher.launch(Manifest.permission.CAMERA) }) {
-                    Text("Permitir cámara", color = MomentoColors.Blue)
+                    Text(stringResource(R.string.momento_permission_allow), color = MomentoColors.Lime)
                 }
             }
         }
@@ -180,11 +184,11 @@ private fun CameraContent(app: MomentoApp, openedAt: () -> Long, onOpenMoments: 
                         try {
                             val m = repo.commitCapture(target, duration.millis)
                             repo.events.log("capture", duration.name, SystemClock.elapsedRealtime() - started)
-                            toast = "Vence ${expiryPhrase(m.expiresAt)}"
+                            toast = context.getString(R.string.momento_capture_success, expiryPhrase(context, m.expiresAt))
                         } catch (e: Exception) {
                             target.delete()
                             repo.events.log("capture_failed", e.javaClass.simpleName)
-                            toast = "No se pudo guardar. Intenta de nuevo."
+                            toast = context.getString(R.string.momento_capture_failed)
                         } finally {
                             busy = false
                         }
@@ -194,7 +198,10 @@ private fun CameraContent(app: MomentoApp, openedAt: () -> Long, onOpenMoments: 
                 override fun onError(exception: ImageCaptureException) {
                     target.delete()
                     repo.events.log("capture_failed", "code_${exception.imageCaptureError}")
-                    toast = "No se pudo tomar la foto."
+                    toast = context.getString(
+                        if (exception.imageCaptureError == ImageCapture.ERROR_FILE_IO) R.string.momento_storage_full
+                        else R.string.momento_capture_failed,
+                    )
                     busy = false
                 }
             },
@@ -210,9 +217,9 @@ private fun CameraContent(app: MomentoApp, openedAt: () -> Long, onOpenMoments: 
             horizontalArrangement = Arrangement.End,
         ) {
             val label = when (flash) {
-                ImageCapture.FLASH_MODE_ON -> "Flash sí"
+                ImageCapture.FLASH_MODE_ON -> "Flash"
                 ImageCapture.FLASH_MODE_AUTO -> "Flash auto"
-                else -> "Flash no"
+                else -> "Sin flash"
             }
             Pill(label) {
                 flash = when (flash) {
@@ -268,7 +275,7 @@ private fun CameraContent(app: MomentoApp, openedAt: () -> Long, onOpenMoments: 
                     if (latest != null) {
                         AsyncImage(
                             model = repo.fileOf(latest),
-                            contentDescription = "Fotos temporales",
+                            contentDescription = stringResource(R.string.momento_camera_gallery),
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -284,7 +291,14 @@ private fun CameraContent(app: MomentoApp, openedAt: () -> Long, onOpenMoments: 
                                 CameraSelector.LENS_FACING_FRONT else CameraSelector.LENS_FACING_BACK
                         },
                     contentAlignment = Alignment.Center,
-                ) { Text("⟲", color = Color.White, fontSize = 22.sp) }
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_action_flip),
+                        contentDescription = stringResource(R.string.momento_camera_switch),
+                        tint = Color.White,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
             }
         }
     }
@@ -292,6 +306,7 @@ private fun CameraContent(app: MomentoApp, openedAt: () -> Long, onOpenMoments: 
 
 @Composable
 private fun Shutter(enabled: Boolean, onClick: () -> Unit) {
+    val takeLabel = stringResource(R.string.momento_camera_take)
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -301,7 +316,7 @@ private fun Shutter(enabled: Boolean, onClick: () -> Unit) {
     )
     Box(
         Modifier.size(78.dp).border(4.dp, Color.White, CircleShape).padding(8.dp)
-            .semantics { contentDescription = "Tomar foto"; role = Role.Button },
+            .semantics { contentDescription = takeLabel; role = Role.Button },
         contentAlignment = Alignment.Center,
     ) {
         Box(
@@ -320,7 +335,7 @@ private fun DurationSelector(selected: Duration, onSelect: (Duration) -> Unit) {
         Duration.entries.forEach { d ->
             val isSel = d == selected
             Text(
-                d.label,
+                stringResource(d.shortLabel),
                 color = if (isSel) Color.Black else MomentoColors.Text,
                 fontSize = 13.sp,
                 fontWeight = if (isSel) FontWeight.SemiBold else FontWeight.Normal,

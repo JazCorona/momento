@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos definidos por ChatGPT (líder de producto), sprint 1. -->
+<resources>
+
+    <!-- General -->
+    <string name="momento_name">Momento</string>
+    <string name="momento_tile_label">Momento</string>
+    <string name="momento_tile_description">Abrir la cámara de Momento</string>
+    <string name="momento_back">Volver</string>
+    <string name="momento_cancel">Cancelar</string>
+    <string name="momento_retry">Reintentar</string>
+
+    <!-- Cámara -->
+    <string name="momento_camera_take">Tomar foto</string>
+    <string name="momento_camera_switch">Cambiar de cámara</string>
+    <string name="momento_camera_gallery">Ver fotos temporales</string>
+    <string name="momento_flash_on">Activar flash</string>
+    <string name="momento_flash_off">Desactivar flash</string>
+    <string name="momento_flash_auto">Usar flash automático</string>
+
+    <!-- Duración -->
+    <string name="momento_duration_title">¿Cuánto tiempo necesitas la foto?</string>
+    <string name="momento_duration_label">Duración</string>
+    <string name="momento_duration_short_1h">1 h</string>
+    <string name="momento_duration_short_24h">24 h</string>
+    <string name="momento_duration_short_7d">7 días</string>
+    <string name="momento_duration_1h">1 hora</string>
+    <string name="momento_duration_24h">24 horas</string>
+    <string name="momento_duration_7d">7 días</string>
+
+    <string name="momento_camera_hint">Las fotos se borran de Momento cuando vence el plazo.</string>
+
+    <!-- Confirmación de captura -->
+    <string name="momento_capture_success">Vence %1$s</string>
+    <string name="momento_capture_action">Ver foto</string>
+    <string name="momento_capture_failed">No se pudo guardar la foto. Vuelve a tomarla.</string>
+    <string name="momento_storage_full">No hay espacio para guardar la foto.</string>
+    <string name="momento_camera_error">No se pudo abrir la cámara.</string>
+
+    <!-- Permisos -->
+    <string name="momento_permission_title">Acceso a la cámara</string>
+    <string name="momento_permission_reason">Permite que Momento use la cámara para tomar fotos temporales.</string>
+    <string name="momento_permission_allow">Permitir acceso</string>
+    <string name="momento_permission_settings">Abrir ajustes</string>
+
+    <!-- Galería -->
+    <string name="momento_gallery_title">Fotos temporales</string>
+    <string name="momento_gallery_today">Hoy</string>
+    <string name="momento_gallery_yesterday">Ayer</string>
+    <string name="momento_empty_title">No hay fotos temporales</string>
+    <string name="momento_empty_body">Aquí verás tus fotos hasta que venza su plazo.</string>
+    <string name="momento_empty_action">Tomar foto</string>
+
+    <!-- Detalle -->
+    <string name="momento_detail_title">Foto temporal</string>
+    <string name="momento_photo_description">Foto del %1$s</string>
+    <string name="momento_remaining_title">Tiempo restante</string>
+
+    <!-- Tiempo restante -->
+    <string name="momento_remaining_less_minute">Menos de 1 min</string>
+    <string name="momento_remaining_badge_less_minute">&lt; 1 min</string>
+    <string name="momento_remaining_badge_minutes">%1$d min</string>
+    <string name="momento_remaining_badge_hours">%1$d h</string>
+    <string name="momento_remaining_hours_minutes">%1$d h %2$d min</string>
+
+    <plurals name="momento_remaining_days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+
+    <plurals name="momento_remaining_minutes">
+        <item quantity="one">Queda %1$d minuto</item>
+        <item quantity="other">Quedan %1$d minutos</item>
+    </plurals>
+
+    <plurals name="momento_remaining_hours">
+        <item quantity="one">Queda %1$d hora</item>
+        <item quantity="other">Quedan %1$d horas</item>
+    </plurals>
+
+    <!-- Vencimiento -->
+    <string name="momento_when_today">hoy a las %1$s</string>
+    <string name="momento_when_tomorrow">mañana a las %1$s</string>
+    <string name="momento_when_date">el %1$s a las %2$s</string>
+    <string name="momento_expires">Vence %1$s</string>
+    <string name="momento_unavailable">Esta foto ya no está disponible.</string>
+    <string name="momento_expired">El plazo de esta foto ya venció.</string>
+
+    <!-- Compartir -->
+    <string name="momento_share">Compartir</string>
+    <string name="momento_share_error">No se pudo compartir la foto.</string>
+    <string name="momento_share_note">Las copias que compartas quedan fuera de Momento.</string>
+
+    <!-- Guardar -->
+    <string name="momento_save">Guardar</string>
+    <string name="momento_save_description">Guardar una copia en la galería</string>
+    <string name="momento_saved">Copia guardada en tu galería. La foto temporal sigue en Momento.</string>
+    <string name="momento_saved_state">Guardada</string>
+    <string name="momento_saved_description">Copia guardada en la galería</string>
+    <string name="momento_save_error">No se pudo guardar la copia en tu galería.</string>
+
+    <!-- Extender -->
+    <string name="momento_extend">Extender</string>
+    <string name="momento_extend_description">Extender el plazo de esta foto</string>
+    <string name="momento_extend_title">¿Cuánto tiempo quieres añadir?</string>
+    <string name="momento_extend_1h">1 hora más</string>
+    <string name="momento_extend_24h">24 horas más</string>
+    <string name="momento_extend_7d">7 días más</string>
+    <string name="momento_extend_preview">Nuevo vencimiento: %1$s</string>
+    <string name="momento_extend_confirm">Extender plazo</string>
+    <string name="momento_extend_success">Ahora vence %1$s</string>
+    <string name="momento_extend_error">No se pudo extender el plazo.</string>
+
+    <!-- Eliminar -->
+    <string name="momento_delete">Eliminar</string>
+    <string name="momento_delete_title">¿Eliminar esta foto de Momento?</string>
+    <string name="momento_delete_body">Esta acción no se puede deshacer. Las copias que guardaste o compartiste no se eliminarán.</string>
+    <string name="momento_delete_confirm">Eliminar foto</string>
+    <string name="momento_delete_success">Foto eliminada de Momento.</string>
+    <string name="momento_delete_error">No se pudo eliminar la foto.</string>
+
+</resources>

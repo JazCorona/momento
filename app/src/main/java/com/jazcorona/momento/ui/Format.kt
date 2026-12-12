@@ -1,6 +1,7 @@
 package com.jazcorona.momento.ui
 
 import androidx.compose.ui.graphics.Color
+import com.jazcorona.momento.R
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -9,13 +10,12 @@ import java.util.Locale
 private val es = Locale("es", "MX")
 
 /** "hoy a las 18:30", "mañana a las 10:30", "el jue 18 a las 09:00" */
-fun expiryPhrase(expiresAt: Long, now: Long = System.currentTimeMillis()): String {
+fun expiryPhrase(context: android.content.Context, expiresAt: Long, now: Long = System.currentTimeMillis()): String {
     val time = SimpleDateFormat("HH:mm", es).format(Date(expiresAt))
-    val days = dayDiff(now, expiresAt)
-    return when (days) {
-        0 -> "hoy a las $time"
-        1 -> "mañana a las $time"
-        else -> "el ${SimpleDateFormat("EEE d", es).format(Date(expiresAt))} a las $time"
+    return when (dayDiff(now, expiresAt)) {
+        0 -> context.getString(R.string.momento_when_today, time)
+        1 -> context.getString(R.string.momento_when_tomorrow, time)
+        else -> context.getString(R.string.momento_when_date, SimpleDateFormat("EEE d", es).format(Date(expiresAt)), time)
     }
 }
 

@@ -13,3 +13,6 @@
 | 2026-12-12 | Compartir no toma el lock del repositorio: si la foto vence mientras otra app lee el URI, esa lectura puede fallar | Aceptado provisionalmente para el MVP. |
 | 2026-12-12 | La métrica de arranque usa STREAMING de PreviewView como aproximación | En modo PERFORMANCE puede adelantarse a la primera imagen visible; se valida aparte. |
 | 2026-12-12 | Inter pendiente | Los paquetes accesibles desde el entorno solo traen woff2; se integra con los TTF del paquete de recursos de ChatGPT. |
+| 2026-12-12 | Paleta verde pino + lima; se descarta el azul | Decisión de ChatGPT con Jaz. `TextMuted` provisional hasta recibir el valor "muted". |
+| 2026-12-12 | Detalle: ícono sobre etiqueta corta (Compartir · Guardar · Extender · Eliminar) | Las etiquetas largas se partían en el S23 Ultra; aprobado por ChatGPT. |
+| 2026-12-12 | Íconos de acción estilo Lucide como vectores locales | Sin dependencia de una librería de íconos. |

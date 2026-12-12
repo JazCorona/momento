@@ -44,6 +44,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.jazcorona.momento.MomentoApp
+import com.jazcorona.momento.R
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import com.jazcorona.momento.data.Duration
 import com.jazcorona.momento.data.Moment
 import kotlinx.coroutines.launch
@@ -99,17 +104,17 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
             Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Pill("Cerrar", onClose)
+            Pill(stringResource(R.string.momento_back), onClose)
             Spacer(Modifier.weight(1f))
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    "Tiempo restante: ${remainingShort(m.expiresAt, now)}",
+                    "${stringResource(R.string.momento_remaining_title)}: ${remainingShort(m.expiresAt, now)}",
                     color = urgencyColor(m.expiresAt, now),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
-                    "Vence ${expiryPhrase(m.expiresAt, now)}",
+                    stringResource(R.string.momento_expires, expiryPhrase(context, m.expiresAt, now)),
                     color = MomentoColors.TextMuted,
                     fontSize = 12.sp,
                 )
@@ -128,7 +133,7 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
             Row(
                 Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.6f)).padding(vertical = 10.dp, horizontal = 4.dp),
             ) {
-                Action("Compartir") {
+                Action(R.string.momento_share, R.drawable.ic_action_share) {
                     val uri = repo.shareUri(m)
                     val send = Intent(Intent.ACTION_SEND).apply {
                         type = "image/jpeg"
@@ -138,18 +143,18 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
                     repo.events.log("share")
                     context.startActivity(Intent.createChooser(send, null))
                 }
-                Action("Guardar") {
+                Action(R.string.momento_save, R.drawable.ic_action_save) {
                     scope.launch {
                         message = if (repo.saveToGallery(m.id)) {
                             repo.events.log("save_to_gallery")
-                            "Guardada en la galería. Aquí sigue venciendo como antes."
+                            context.getString(R.string.momento_saved)
                         } else {
-                            "No se pudo guardar en la galería."
+                            context.getString(R.string.momento_save_error)
                         }
                     }
                 }
-                Action("Extender") { showExtend = true }
-                Action("Eliminar", MomentoColors.Red) { confirmDelete = true }
+                Action(R.string.momento_extend, R.drawable.ic_action_extend) { showExtend = true }
+                Action(R.string.momento_delete, R.drawable.ic_action_delete, MomentoColors.Red) { confirmDelete = true }
             }
         }
     }
@@ -157,9 +162,7 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
     if (showExtend) {
         ModalBottomSheet(onDismissRequest = { showExtend = false }, containerColor = MomentoColors.Surface) {
             Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 32.dp)) {
-                Text("¿Cuánto tiempo quieres añadir?", color = MomentoColors.Text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                Spacer(Modifier.height(4.dp))
-                Text("Se suma al plazo actual.", color = MomentoColors.TextMuted, fontSize = 13.sp)
+                Text(stringResource(R.string.momento_extend_title), color = MomentoColors.Text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(12.dp))
                 Duration.entries.forEach { d ->
                     val newExpiry = m.expiresAt + d.millis
@@ -174,7 +177,7 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
                             }
                         }.padding(vertical = 14.dp),
                     ) {
-                        Text("+ ${d.label}", color = MomentoColors.Text, fontSize = 16.sp)
+                        Text(stringResource(d.extendLabel), color = MomentoColors.Text, fontSize = 16.sp)
                         Spacer(Modifier.weight(1f))
                         Text(
                             SimpleDateFormat("EEE d, HH:mm", Locale("es", "MX")).format(Date(newExpiry)),
@@ -190,8 +193,8 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("¿Eliminar esta foto de Momento?") },
-            text = { Text("La foto se borra del teléfono y no se puede recuperar.") },
+            title = { Text(stringResource(R.string.momento_delete_title)) },
+            text = { Text(stringResource(R.string.momento_delete_body)) },
             confirmButton = {
                 TextButton(onClick = {
                     scope.launch {
@@ -200,26 +203,32 @@ fun DetailScreen(app: MomentoApp, id: Long, onClose: () -> Unit) {
                         confirmDelete = false
                         onClose()
                     }
-                }) { Text("Eliminar foto", color = MomentoColors.Red) }
+                }) { Text(stringResource(R.string.momento_delete_confirm), color = MomentoColors.Red) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancelar") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.momento_cancel)) } },
             containerColor = MomentoColors.Surface,
         )
     }
 }
 
-/** Cuatro acciones de igual ancho y una sola línea: nunca se parten en vertical en pantallas angostas. */
+/** Cuatro acciones de igual ancho, ícono sobre etiqueta corta: nunca se parten en pantallas angostas. */
 @Composable
-private fun RowScope.Action(label: String, color: Color = MomentoColors.Text, onClick: () -> Unit) {
-    Text(
-        label,
-        color = color,
-        fontSize = 14.sp,
-        fontWeight = FontWeight.Medium,
-        maxLines = 1,
-        softWrap = false,
-        overflow = TextOverflow.Ellipsis,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.weight(1f).clickable(onClick = onClick).padding(vertical = 12.dp),
-    )
+private fun RowScope.Action(label: Int, icon: Int, color: Color = MomentoColors.Text, onClick: () -> Unit) {
+    Column(
+        Modifier.weight(1f).clickable(onClick = onClick).padding(vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(label),
+            color = color,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+        )
+    }
 }

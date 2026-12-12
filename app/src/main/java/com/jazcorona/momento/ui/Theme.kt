@@ -5,14 +5,19 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-/** Del design system original: azul #4A6CF7. Cámara y visor van en superficies oscuras para no competir con la foto. */
+/**
+ * Paleta v0.1.2 (verde pino + lima), definida por ChatGPT con Jaz. Reemplaza al azul original.
+ * Cámara y visor usan los tokens oscuros para no competir con la foto.
+ * TextMuted es provisional: el valor "muted" no llegó completo en la entrega.
+ */
 object MomentoColors {
-    val Blue = Color(0xFF4A6CF7)
-    val Ink = Color(0xFF0B0B0D)
-    val Surface = Color(0xFF16171A)
-    val SurfaceHigh = Color(0xFF222429)
-    val Text = Color(0xFFF5F6FA)
-    val TextMuted = Color(0xFF9A9CA5)
+    val Pine = Color(0xFF06483B)
+    val Lime = Color(0xFFD4F879)
+    val Ink = Color(0xFF0C1512)        // canvas oscuro
+    val Surface = Color(0xFF16231E)    // surface oscuro
+    val SurfaceHigh = Color(0xFF23342D) // raised oscuro
+    val Text = Color(0xFFF7F7EF)       // ink oscuro
+    val TextMuted = Color(0xFF9FB0A8)
     val Amber = Color(0xFFF5A524)
     val Red = Color(0xFFF0524B)
 }
@@ -21,8 +26,8 @@ object MomentoColors {
 fun MomentoTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = darkColorScheme(
-            primary = MomentoColors.Blue,
-            onPrimary = Color.White,
+            primary = MomentoColors.Lime,
+            onPrimary = MomentoColors.Pine,
             background = MomentoColors.Ink,
             onBackground = MomentoColors.Text,
             surface = MomentoColors.Surface,

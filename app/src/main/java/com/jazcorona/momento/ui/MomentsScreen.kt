@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.jazcorona.momento.MomentoApp
+import com.jazcorona.momento.R
+import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.launch
 
 @Composable
@@ -53,7 +55,7 @@ fun MomentsScreen(app: MomentoApp, onOpen: (Long) -> Unit, onCamera: () -> Unit)
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Fotos temporales", color = MomentoColors.Text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.momento_gallery_title), color = MomentoColors.Text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.weight(1f))
             // Solo para la prueba de 7 días: exporta los eventos locales como CSV.
             Text(
@@ -115,13 +117,13 @@ fun MomentsScreen(app: MomentoApp, onOpen: (Long) -> Unit, onCamera: () -> Unit)
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                "Cámara",
-                color = Color.White,
+                stringResource(R.string.momento_empty_action),
+                color = MomentoColors.Pine,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(MomentoColors.Blue)
+                    .background(MomentoColors.Lime)
                     .clickable(onClick = onCamera)
                     .padding(horizontal = 28.dp, vertical = 12.dp),
             )
@@ -132,10 +134,10 @@ fun MomentsScreen(app: MomentoApp, onOpen: (Long) -> Unit, onCamera: () -> Unit)
 @Composable
 private fun EmptyState(modifier: Modifier) {
     Column(modifier.padding(40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("No hay fotos temporales", color = MomentoColors.Text, fontSize = 16.sp)
+        Text(stringResource(R.string.momento_empty_title), color = MomentoColors.Text, fontSize = 16.sp)
         Spacer(Modifier.height(6.dp))
         Text(
-            "Aquí verás tus fotos hasta que venza su plazo.",
+            stringResource(R.string.momento_empty_body),
             color = MomentoColors.TextMuted,
             fontSize = 14.sp,
         )
