@@ -44,7 +44,7 @@
     <string name="momento_permission_settings">Abrir ajustes</string>
 
     <!-- Galería -->
-    <string name="momento_gallery_title">Fotos temporales</string>
+    <string name="momento_gallery_title">Momentos</string>
     <string name="momento_gallery_today">Hoy</string>
     <string name="momento_gallery_yesterday">Ayer</string>
     <string name="momento_empty_title">No hay fotos temporales</string>
@@ -110,6 +110,18 @@
     <string name="momento_extend_confirm">Extender plazo</string>
     <string name="momento_extend_success">Ahora vence %1$s</string>
     <string name="momento_extend_error">No se pudo extender el plazo.</string>
+
+    <!-- v0.2.0 (diseño aprobado) -->
+    <string name="momento_camera_expires_in">Vence en %1$s</string>
+    <plurals name="momento_gallery_count">
+        <item quantity="one">%1$d foto temporal</item>
+        <item quantity="other">%1$d fotos temporales</item>
+    </plurals>
+    <plurals name="momento_remaining_days_long">
+        <item quantity="one">Queda %1$d día</item>
+        <item quantity="other">Quedan %1$d días</item>
+    </plurals>
+    <string name="momento_close">Cerrar</string>
 
     <!-- Eliminar -->
     <string name="momento_delete">Eliminar</string>

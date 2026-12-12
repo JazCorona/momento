@@ -17,3 +17,6 @@
 | 2026-12-12 | Detalle: ícono sobre etiqueta corta (Compartir · Guardar · Extender · Eliminar) | Las etiquetas largas se partían en el S23 Ultra; aprobado por ChatGPT. |
 | 2026-12-12 | Íconos de acción estilo Lucide como vectores locales | Sin dependencia de una librería de íconos. |
 | 2026-12-12 | Widget con RemoteViews (sin Glance) | Tres botones fijos no justifican una dependencia nueva. |
+| 2026-12-12 | v0.2.0: nueva dirección visual aprobada por Jaz (Cámara/Fotos de iPhone + Halide): carbón, porcelana, acento arena solo para el tiempo, coral para destructivo, tipografía del sistema, componentes propios en lugar de Material | Jaz: "se sigue viendo Android". La paleta verde queda descartada. |
+| 2026-12-12 | v0.1.3 se conserva como referencia en la rama `ref/v0.1.3` | Pedido de ChatGPT para comparar ambas experiencias. (No se pueden empujar etiquetas desde el entorno de Claude.) |
+| 2026-12-12 | Exportar la bitácora: mantener presionado el título "Momentos" | Saca el botón de depuración de la interfaz visible. |

@@ -8,7 +8,7 @@
         <item name="android:background">@drawable/widget_chip</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">#FF06483B</item>
+        <item name="android:textColor">#FFF5F5F6</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
     </style>

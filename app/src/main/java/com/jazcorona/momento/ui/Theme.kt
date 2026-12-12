@@ -6,35 +6,34 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 /**
- * Paleta v0.1.2 (verde pino + lima), definida por ChatGPT con Jaz. Reemplaza al azul original.
- * Cámara y visor usan los tokens oscuros para no competir con la foto.
- * TextMuted es provisional: el valor "muted" no llegó completo en la entrega.
+ * Dirección visual v0.2.0 (aprobada por Jaz, propuesta de ChatGPT): negro neutro, blanco
+ * y un acento arena que solo aparece cuando el tiempo importa. Tipografía del sistema.
  */
 object MomentoColors {
-    val Pine = Color(0xFF06483B)
-    val Lime = Color(0xFFD4F879)
-    val Ink = Color(0xFF0C1512)        // canvas oscuro
-    val Surface = Color(0xFF16231E)    // surface oscuro
-    val SurfaceHigh = Color(0xFF23342D) // raised oscuro
-    val Text = Color(0xFFF7F7EF)       // ink oscuro
-    val TextMuted = Color(0xFF9FB0A8)
-    val Amber = Color(0xFFF5A524)
-    val Red = Color(0xFFF0524B)
+    val Carbon = Color(0xFF101012)     // fondo principal
+    val Graphite = Color(0xFF29292D)   // controles secundarios
+    val Mist = Color(0xFFB6B6BD)       // información secundaria
+    val Porcelain = Color(0xFFF5F5F6)  // texto y disparador
+    val Sand = Color(0xFFF2C98B)       // tiempo y selección
+    val Coral = Color(0xFFFF9999)      // errores y acciones destructivas
+
+    /** Controles sobre el visor o la foto: translúcidos para no tapar el contenido. */
+    val Scrim = Color(0x66000000)
+    val Hairline = Color(0x1FFFFFFF)
 }
 
 @Composable
 fun MomentoTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = darkColorScheme(
-            primary = MomentoColors.Lime,
-            onPrimary = MomentoColors.Pine,
-            background = MomentoColors.Ink,
-            onBackground = MomentoColors.Text,
-            surface = MomentoColors.Surface,
-            onSurface = MomentoColors.Text,
-            surfaceVariant = MomentoColors.SurfaceHigh,
-            onSurfaceVariant = MomentoColors.TextMuted,
-            error = MomentoColors.Red,
+            primary = MomentoColors.Porcelain,
+            onPrimary = MomentoColors.Carbon,
+            background = MomentoColors.Carbon,
+            onBackground = MomentoColors.Porcelain,
+            surface = MomentoColors.Graphite,
+            onSurface = MomentoColors.Porcelain,
+            onSurfaceVariant = MomentoColors.Mist,
+            error = MomentoColors.Coral,
         ),
         content = content,
     )
